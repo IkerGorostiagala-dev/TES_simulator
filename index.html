@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMS Simulator — Selección de Emergencia</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="theme-neutral">
+  <div id="app" class="menu-app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">+</span>
+        <span>EMS <b>SIMULATOR</b></span>
+      </div>
+      <div class="topbar-right">
+        <span class="version-pill">v0.6 · TIJERAS, SUERO Y CLORHEXIDINA</span>
+      </div>
+    </header>
+
+    <main id="mainMenu" class="screen menu-screen">
+      <section class="scenario-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CENTRO DE ENTRENAMIENTO PREHOSPITALARIO</p>
+            <h1>Selecciona una emergencia</h1>
+          </div>
+          <span class="muted small">CONFIGURACIÓN LIBRE POR CATEGORÍA</span>
+        </div>
+
+        <div class="category-grid" id="categoryGrid">
+          <!-- Hemorragias -->
+          <a class="category-card card-hemorragias" href="html/hemorragias/index.html" data-category="hemorragias">
+            <div class="card-top">
+              <span class="category-icon">✚</span>
+              <span class="card-tag">TRAUMA · CONTROL DE SANGRADO</span>
+            </div>
+            <div class="card-body">
+              <h2>Hemorragias</h2>
+              <p class="card-description">Configura heridas, tipo de sangrado (capilar, venoso, arterial), volumen, localización y cuerpo extraño.</p>
+            </div>
+            <div class="card-footer">
+              <span class="scenario-count">Configurador clínico</span>
+              <span class="card-arrow">Configurar caso →</span>
+            </div>
+          </a>
+
+          <!-- Fracturas -->
+          <a class="category-card card-fracturas" href="html/fracturas/index.html" data-category="fracturas">
+            <div class="card-top">
+              <span class="category-icon">⌁</span>
+              <span class="card-tag">TRAUMA · LESIONES ÓSEAS</span>
+            </div>
+            <div class="card-body">
+              <h2>Fracturas</h2>
+              <p class="card-description">Define fisuras, fracturas cerradas o abiertas, deformidad, estado neurovascular e inmovilización.</p>
+            </div>
+            <div class="card-footer">
+              <span class="scenario-count">Configurador clínico</span>
+              <span class="card-arrow">Configurar caso →</span>
+            </div>
+          </a>
+
+          <!-- Quemaduras -->
+          <a class="category-card card-quemaduras" href="html/quemaduras/index.html" data-category="quemaduras">
+            <div class="card-top">
+              <span class="category-icon">♨</span>
+              <span class="card-tag">LESIONES TÉRMICAS</span>
+            </div>
+            <div class="card-body">
+              <h2>Quemaduras</h2>
+              <p class="card-description">Establece agente causal, profundidad (1º, 2º, 3º grado), extensión y zonas anatómicas afectadas.</p>
+            </div>
+            <div class="card-footer">
+              <span class="scenario-count">Configurador clínico</span>
+              <span class="card-arrow">Configurar caso →</span>
+            </div>
+          </a>
+
+          <!-- Soporte vital -->
+          <a class="category-card card-soporte" href="html/soporte-vital/index.html" data-category="soporte-vital">
+            <div class="card-top">
+              <span class="category-icon">♥</span>
+              <span class="card-tag">EMERGENCIA CARDIORRESPIRATORIA</span>
+            </div>
+            <div class="card-body">
+              <h2>Soporte vital</h2>
+              <p class="card-description">Configura nivel de consciencia, permeabilidad de vía aérea, ventilación, pulso y ritmo inicial.</p>
+            </div>
+            <div class="card-footer">
+              <span class="scenario-count">Configurador clínico</span>
+              <span class="card-arrow">Configurar caso →</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <footer class="menu-footer">
+        <span>EMS SIMULATOR</span>
+        <span class="sep">·</span>
+        <span>ENTORNO DE SIMULACIÓN DE ESCRITORIO</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/core/scenarios.js"></script>
+  <script src="js/core/navigation.js"></script>
+  <script src="js/core/app.js"></script>
+</body>
+</html>
