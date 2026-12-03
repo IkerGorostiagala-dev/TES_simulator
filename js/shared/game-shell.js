@@ -1053,6 +1053,58 @@ class EMSGameShell {
       return;
     }
 
+    // 7. Torniquete -> Tu nuevo minijuego
+    if (tool.id === "tourniquet" && typeof window.TourniquetMinigame === "function") {
+      this.closeMinigame();
+      new window.TourniquetMinigame({
+        zone,
+        zoneLabel,
+        onComplete: () => {
+          this.applyToolToZone(tool, zone, targetInjury, true);
+          this.setFeedback(
+            `Torniquete aplicado correctamente en ${zoneLabel}. Hemorragia controlada.`,
+            true
+          );
+        },
+        onCancel: () => {
+          this.setFeedback(`Aplicación de torniquete cancelada en ${zoneLabel}.`);
+        }
+      });
+      return;
+    }
+
+    // 8. Desfibrilador (DEA) -> Minijuego de colocación de parches, análisis ECG y descarga
+    if (tool.id === "aed" && typeof window.AEDMinigame === "function") {
+      if (hasClothing && clothIntact) {
+        this.setFeedback(
+          `Debes cortar primero la camiseta en ${zoneLabel} con las tijeras de trauma para colocar los parches del DEA.`,
+          false
+        );
+        return;
+      }
+
+      this.closeMinigame();
+      const circulation =
+        targetInjury?.attributes?.circulation || "Sin pulso · Ritmo desfibrilable (FV/TVSP)";
+
+      new window.AEDMinigame({
+        zone,
+        zoneLabel,
+        circulation,
+        onComplete: () => {
+          this.applyToolToZone(tool, zone, targetInjury, true);
+          this.setFeedback(
+            `Desfibrilador (DEA) aplicado en ${zoneLabel}. Parches colocados y ritmo analizado.`,
+            true
+          );
+        },
+        onCancel: () => {
+          this.setFeedback(`Uso del DEA cancelado en ${zoneLabel}.`);
+        }
+      });
+      return;
+    }
+
     this.minigameBadge.textContent = `${tool.sectionLabel.toUpperCase()} · ACCIÓN CLÍNICA`;
     this.minigameTitle.textContent = isShears
       ? `Cortar ropa en ${zoneLabel}`
