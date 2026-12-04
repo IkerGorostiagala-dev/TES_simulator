@@ -988,7 +988,7 @@ class EMSGameShell {
       return;
     }
 
-// 4. Gasas y apósitos -> Minijuego de absorción y fijación con esparadrapo
+    // 4. Gasas y apósitos -> Minijuego de absorción y fijación con esparadrapo
     if (tool.visualType === "gauze" && typeof window.GauzeMinigame === "function") {
       this.closeMinigame();
       const woundType =
@@ -1100,6 +1100,26 @@ class EMSGameShell {
         },
         onCancel: () => {
           this.setFeedback(`Uso del DEA cancelado en ${zoneLabel}.`);
+        }
+      });
+      return;
+    }
+
+    // 9. Linterna pupilar -> Minijuego de valoración neurológica
+    if (tool.id === "penlight" && typeof window.PupillaryLightMinigame === "function") {
+      this.closeMinigame();
+
+      new window.PupillaryLightMinigame({
+        onComplete: () => {
+          this.setFeedback(
+            `Valoración pupilar completada en ${zoneLabel}.`,
+            true
+          );
+        },
+        onCancel: () => {
+          this.setFeedback(
+            `Valoración pupilar cancelada en ${zoneLabel}.`
+          );
         }
       });
       return;

@@ -88,6 +88,7 @@ class AEDMinigame {
     this.startLoop();
   }
 
+  //Tercer parametro sin "", numero entero
   playSound(lang, fileName, volume = 0.65) {
     return new Promise((resolve) => {
       try {
@@ -615,8 +616,21 @@ class AEDMinigame {
     if (!this.charged || this.completed) return;
 
     // Reproducir el sonido de la descarga y esperar a que termine
+    // Si está en español, reproducir primero el aviso de descarga
+    if (this.language === "esp") {
+      await this.playSound(this.language, "mantengase_alejado_del_paciente");
+    }
+
+    // Reproducir el sonido de la descarga y esperar a que termine
     await this.playSound("com", "shock1");
 
+    // Ejecutar el resultado de la descarga (éxito o fallo)
+    this.performShock();
+
+    // Después del resultado, anunciar que se ha administrado la descarga
+    if (this.language === "esp") {
+      await this.playSound(this.language, "se_dio_una_descarga");
+    }
     // Mostrar el resultado: éxito o fallo
     this.performShock();
     };
@@ -648,7 +662,7 @@ class AEDMinigame {
         my >= 170 && my <= 330
       ) {
         this.selectedPad = "pad1";
-        this.playSound(this.language);
+        this.playSound("com","velcro1",0.1);
         this.setInstruction(
           "Parche 1 seleccionado. Ahora pulsa en el círculo 1 del pecho."
         );
@@ -661,7 +675,7 @@ class AEDMinigame {
         my >= 385 && my <= 545
       ) {
         this.selectedPad = "pad2";
-        this.playSound(this.language);
+        this.playSound("com","velcro1",0.1);
         this.setInstruction(
           "Parche 2 seleccionado. Ahora pulsa en el círculo 2 del pecho."
         );
@@ -758,9 +772,9 @@ class AEDMinigame {
     this.chargeBtn.style.color = this.charged ? "#86efac" : "#fff";
 
     if (this.charging) {
-      this.chargeBtn.innerHTML = "⏳<br>CARGANDO";
+      this.chargeBtn.innerHTML = "🗲<br>cargar";
     } else {
-      this.chargeBtn.innerHTML = this.charged ? "●<br>CARGADO" : "🗲<br>cargar";
+      this.chargeBtn.innerHTML = this.charged ? "🗲<br>cargar" : "🗲<br>cargar";
     }
 
     this.shockBtn.disabled = !this.charged || this.completed;
@@ -838,7 +852,7 @@ class AEDMinigame {
 
       this.showShockResult(
         "¡DESCARGA EFECTIVA!",
-        "El DEA indica que la descarga ha sido efectiva en esta simulación. Reevalúa al paciente y sigue las indicaciones del protocolo.",
+        "El DEA indica que la descarga ha sido efectiva. Reevalúa al paciente y sigue las indicaciones del protocolo.",
         true
       );
     } else if (equipmentFailed) {
